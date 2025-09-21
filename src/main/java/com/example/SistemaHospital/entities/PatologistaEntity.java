@@ -21,6 +21,14 @@ public class PatologistaEntity {
     @Column(name = "nome")
     private String nome;
 
+    @JsonProperty("sobrenome")
+    @Column(name = "sobrenome")
+    private String sobrenome;
+
+    @JsonProperty("matricula")
+    @Column(name = "matricula")
+    private String matricula;
+
     @OneToOne
     @JoinColumn(name = "idlaboratorio", nullable = false)
     private LaboratorioEntity laboratorio;

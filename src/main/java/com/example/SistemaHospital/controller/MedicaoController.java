@@ -17,11 +17,24 @@ public class MedicaoController {
     @Autowired
     private MedicaoService medicaoService;
 
+    //http://localhost:8080/medicao/all
     @GetMapping("/all")
     public List<MedicaoEntity> findAll(){
         return medicaoService.findAll();
     }
 
+    //http://localhost:8080/medicao
+    //Adicionar ao body
+    //{
+    //        "patologista": {
+    //            "idpatologista": 2
+    //        },
+    //        "laboratorio": {
+    //            "idlaboratorio": 1
+    //        },
+    //        "largura": "4.4",
+    //        "altura": "1.2"
+    //    }
     @PostMapping
     public ResponseEntity<?> save(@RequestBody MedicaoEntity medicaoEntity){
         if(medicaoEntity.getIdmedicao() == null){
@@ -32,6 +45,19 @@ public class MedicaoController {
         return ResponseEntity.ok().build();
     }
 
+    //http://localhost:8080/medicao
+    //Adicionar ao body
+    //{
+    //    "idmedicao": 1,
+    //        "patologista": {
+    //            "idpatologista": 2
+    //        },
+    //        "laboratorio": {
+    //            "idlaboratorio": 1
+    //        },
+    //        "largura": "4.5",
+    //        "altura": "1.2"
+    //    }
     @PutMapping
     public ResponseEntity<?> alterar(@RequestBody MedicaoEntity medicaoEntity){
         if (medicaoEntity.getIdmedicao() != null){
@@ -42,11 +68,14 @@ public class MedicaoController {
         return ResponseEntity.ok().build();
     }
 
+    //http://localhost:8080/medicao/{id}
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Integer id){
         medicaoService.delete(id);
     }
 
+
+    //http://localhost:8080/medicao/{id}
     @GetMapping("/{id}")
     public MedicaoEntity findById(@PathVariable Integer id){
         return medicaoService.findById(id);

@@ -1,6 +1,7 @@
 package com.example.SistemaHospital.entities;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -23,6 +24,14 @@ public class PacienteEntity {
     @Column(name = "nome")
     private String nome;
 
+    @JsonProperty("cpf")
+    @Column(name = "cpf")
+    private String cpf;
+
+    @JsonProperty("email")
+    @Column(name = "email")
+    private String email;
+
     @JsonProperty("sobrenome")
     @Column(name = "sobrenome")
     private String sobrenome;
@@ -34,4 +43,9 @@ public class PacienteEntity {
     @JsonProperty("telefone")
     @Column(name = "telefone")
     private String telefone;
+
+    @OneToOne
+    @JoinColumn(name = "iddiagnostico", nullable = false)
+    @JsonIgnoreProperties({"medicao", "descricao", "data"})
+    private DiagnosticoEntity diagnostico;
 }

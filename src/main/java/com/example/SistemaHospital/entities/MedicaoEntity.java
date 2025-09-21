@@ -1,6 +1,7 @@
 package com.example.SistemaHospital.entities;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -29,9 +30,11 @@ public class MedicaoEntity {
 
     @OneToOne
     @JoinColumn(name = "idpatologista", nullable = false)
+    @JsonIgnoreProperties({"laboratorio", "nome", "sobrenome", "matricula", ""})
     private PatologistaEntity patologista;
 
     @OneToOne
     @JoinColumn(name = "idlaboratorio", nullable = false)
+    @JsonIgnoreProperties({"laboratorio", "endereco", "telefone", "cnpj", "nome"})
     private LaboratorioEntity laboratorio;
 }

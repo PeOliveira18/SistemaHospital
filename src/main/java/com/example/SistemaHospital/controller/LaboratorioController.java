@@ -18,11 +18,22 @@ public class LaboratorioController {
     @Autowired
     private LaboratorioService laboratorioService;
 
+
+    //http://localhost:8080/laboratorios/all
     @GetMapping("/all")
     public List<LaboratorioEntity> findAll(){
         return laboratorioService.findAll();
     }
 
+
+    //http://localhost:8080/laboratorios
+    //Adicionar ao body
+    //{
+    //        "nome": "Dasa",
+    //        "endereco": "Rua nao principal 775",
+    //        "telefone": "1198171733",
+    //        "cnpj": "12.4445..55.556"
+    //}
     @PostMapping
     public ResponseEntity<?> save(@RequestBody LaboratorioEntity laboratorioEntity){
         if(laboratorioEntity.getIdlaboratorio() == null){
@@ -33,6 +44,15 @@ public class LaboratorioController {
         return ResponseEntity.ok().build();
     }
 
+    //http://localhost:8080/laboratorios
+    //Adicionar ao body
+    //{
+    //        "idlaboratorio": 3,
+    //        "nome": "Dasa",
+    //        "endereco": "Rua nao principal 775",
+    //        "telefone": "1198171733",
+    //        "cnpj": "12.4445..55.556"
+    //}
     @PutMapping
     public ResponseEntity<?> alterar(@RequestBody LaboratorioEntity laboratorioEntity){
         if (laboratorioEntity.getIdlaboratorio() != null){
@@ -43,11 +63,14 @@ public class LaboratorioController {
         return ResponseEntity.ok().build();
     }
 
+    //http://localhost:8080/laboratorios/{id}
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Integer id){
         laboratorioService.delete(id);
     }
 
+
+    //http://localhost:8080/laboratorios/{id}
     @GetMapping("/{id}")
     public LaboratorioEntity findById(@PathVariable Integer id){
         return laboratorioService.findById(id);
